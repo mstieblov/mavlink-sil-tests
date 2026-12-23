@@ -18,3 +18,14 @@ Runs out of the box against a small built-in UDP MAVLink v2 vehicle simulator (`
 uv sync --python 3.12 --extra dev
 .venv/bin/pytest -v
 ```
+
+## Real ArduPilot SITL (Docker)
+
+On a machine with Docker installed:
+
+```bash
+docker compose -f docker-compose.sitl.yml up -d
+.venv/bin/python scripts/check_real_sitl.py --endpoint udpin:0.0.0.0:14550
+```
+
+(Or connect over TCP with `--endpoint tcp:127.0.0.1:5760`.)

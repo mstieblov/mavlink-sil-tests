@@ -1,0 +1,19 @@
+# Headless ArduPilot Copter SITL via Docker.
+# Note: pull or build the image on a machine with Docker installed.
+services:
+  ardupilot-sitl:
+    image: radarku/ardupilot-sitl:latest
+    container_name: ardupilot-sitl
+    command:
+      - --model
+      - "+"
+      - --out
+      - udp:host.docker.internal:14550
+      - --home
+      - 50.4501,30.5234,100,0
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "5760:5760/tcp"
+      - "14550:14550/udp"
+    restart: unless-stopped
